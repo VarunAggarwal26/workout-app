@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Interactive workout app with body map, exercise library, and workout tracking">
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
+    <title>Workout App - UPDATED v2.0</title>
+
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="css/styles.css?v=20260226">
+    <link rel="stylesheet" href="css/components.css?v=20260226">
+    <link rel="stylesheet" href="css/body-map.css?v=20260226">
+</head>
+<body>
+    <!-- Header & Navigation -->
+    <header class="header">
+        <div class="container">
+            <h1 class="logo">💪 Workout App</h1>
+            <nav class="nav">
+                <button class="nav-btn active" data-view="home">Home</button>
+                <button class="nav-btn" data-view="library">Library</button>
+                <button class="nav-btn" data-view="workouts">My Workouts</button>
+                <button class="nav-btn" data-view="history">History</button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main">
+        <div class="container">
+            <!-- Home View (Body Map) -->
+            <section id="home-view" class="view active">
+                <div class="home-header">
+                    <h2>Select a Muscle Group</h2>
+                    <p>Click on any muscle to discover targeted exercises</p>
+                </div>
+
+                <div class="body-map-controls">
+                    <button id="toggle-view" class="btn btn-secondary">
+                        Switch to Back View
+                    </button>
+                    <button id="clear-selection" class="btn btn-secondary">
+                        Clear Selection
+                    </button>
+                </div>
+
+                <div class="body-map-container">
+                    <div id="body-map-front" class="body-map active">
+                        <!-- SVG will be loaded here -->
+                    </div>
+                    <div id="body-map-back" class="body-map">
+                        <!-- SVG will be loaded here -->
+                    </div>
+                </div>
+
+                <div id="selected-exercises" class="selected-exercises hidden">
+                    <h3 id="selected-muscle-name">Exercises</h3>
+                    <div id="exercise-grid" class="exercise-grid">
+                        <!-- Exercise cards will be dynamically loaded here -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- Library View -->
+            <section id="library-view" class="view">
+                <div class="library-header">
+                    <h2>Exercise Library</h2>
+                    <p>Browse 11,000+ exercises with video demonstrations</p>
+                </div>
+
+                <div class="library-controls">
+                    <div class="search-box">
+                        <input
+                            type="text"
+                            id="exercise-search"
+                            class="search-input"
+                            placeholder="Search exercises..."
+                        >
+                    </div>
+
+                    <div class="filter-group">
+                        <select id="filter-muscle" class="filter-select">
+                            <option value="">All Muscles</option>
+                            <option value="chest">Chest</option>
+                            <option value="back">Back</option>
+                            <option value="shoulders">Shoulders</option>
+                            <option value="biceps">Biceps</option>
+                            <option value="triceps">Triceps</option>
+                            <option value="forearms">Forearms</option>
+                            <option value="abs">Abs</option>
+                            <option value="quads">Quads</option>
+                            <option value="hamstrings">Hamstrings</option>
+                            <option value="glutes">Glutes</option>
+                            <option value="calves">Calves</option>
+                        </select>
+
+                        <select id="filter-equipment" class="filter-select">
+                            <option value="">All Equipment</option>
+                            <option value="barbell">Barbell</option>
+                            <option value="dumbbell">Dumbbell</option>
+                            <option value="cable">Cable</option>
+                            <option value="machine">Machine</option>
+                            <option value="bodyweight">Body Weight</option>
+                            <option value="kettlebell">Kettlebell</option>
+                            <option value="resistance band">Resistance Band</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div id="library-exercise-grid" class="exercise-grid">
+                    <!-- Exercise cards will be loaded here -->
+                </div>
+
+                <div id="library-loading" class="loading hidden">
+                    <div class="spinner"></div>
+                    <p>Loading exercises...</p>
+                </div>
+            </section>
+
+            <!-- My Workouts View -->
+            <section id="workouts-view" class="view">
+                <div class="workouts-header">
+                    <h2>My Workouts</h2>
+                    <button id="create-workout-btn" class="btn btn-primary">
+                        + Create New Workout
+                    </button>
+                </div>
+
+                <div id="workout-list" class="workout-list">
+                    <!-- Saved workouts will be displayed here -->
+                </div>
+
+                <div id="empty-workouts" class="empty-state">
+                    <p>No saved workouts yet. Create your first workout to get started!</p>
+                </div>
+            </section>
+
+            <!-- History View -->
+            <section id="history-view" class="view">
+                <div class="history-header">
+                    <h2>Workout History</h2>
+                    <div class="history-controls">
+                        <button id="export-data-btn" class="btn btn-secondary">
+                            Export Data
+                        </button>
+                        <button id="import-data-btn" class="btn btn-secondary">
+                            Import Data
+                        </button>
+                    </div>
+                </div>
+
+                <div id="history-list" class="history-list">
+                    <!-- Workout history will be displayed here -->
+                </div>
+
+                <div id="empty-history" class="empty-state">
+                    <p>No workout history yet. Complete a workout to see it here!</p>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Exercise Detail Modal -->
+    <div id="exercise-modal" class="modal hidden">
+        <div class="modal-content">
+            <button class="modal-close">&times;</button>
+            <div class="modal-body">
+                <div class="exercise-detail">
+                    <div class="exercise-media">
+                        <img id="modal-exercise-gif" src="" alt="">
+                    </div>
+                    <div class="exercise-info">
+                        <h3 id="modal-exercise-name"></h3>
+                        <div class="exercise-meta">
+                            <span class="badge" id="modal-exercise-muscle"></span>
+                            <span class="badge" id="modal-exercise-equipment"></span>
+                        </div>
+                        <div class="exercise-instructions">
+                            <h4>Instructions</h4>
+                            <ol id="modal-exercise-instructions"></ol>
+                        </div>
+                        <button id="modal-add-to-workout" class="btn btn-primary btn-block">
+                            Add to Workout
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Workout Builder Modal -->
+    <div id="workout-builder-modal" class="modal hidden">
+        <div class="modal-content modal-large">
+            <button class="modal-close">&times;</button>
+            <div class="modal-body">
+                <h2>Create Workout</h2>
+
+                <div class="workout-builder">
+                    <div class="workout-builder-controls">
+                        <input
+                            type="text"
+                            id="workout-name"
+                            class="input"
+                            placeholder="Workout Name (e.g., Push Day)"
+                            required
+                        >
+
+                        <div class="generator-controls">
+                            <select id="workout-type" class="select">
+                                <option value="">Manual Selection</option>
+                                <option value="full-body">Generate: Full Body</option>
+                                <option value="upper">Generate: Upper Body</option>
+                                <option value="lower">Generate: Lower Body</option>
+                            </select>
+
+                            <select id="workout-goal" class="select">
+                                <option value="hypertrophy">Goal: Hypertrophy (8-12 reps)</option>
+                                <option value="strength">Goal: Strength (4-6 reps)</option>
+                                <option value="endurance">Goal: Endurance (15-20 reps)</option>
+                            </select>
+
+                            <button id="generate-workout-btn" class="btn btn-secondary">
+                                Generate Workout
+                            </button>
+                        </div>
+                    </div>
+
+                    <div id="workout-exercises" class="workout-exercises">
+                        <!-- Selected exercises will appear here -->
+                    </div>
+
+                    <div class="workout-builder-actions">
+                        <button id="save-workout-btn" class="btn btn-primary">
+                            Save Workout
+                        </button>
+                        <button id="cancel-workout-btn" class="btn btn-secondary">
+                            Cancel
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Active Workout Modal -->
+    <div id="active-workout-modal" class="modal hidden">
+        <div class="modal-content modal-large">
+            <button class="modal-close">&times;</button>
+            <div class="modal-body">
+                <div class="active-workout-header">
+                    <h2 id="active-workout-name"></h2>
+                    <div class="workout-timer">
+                        <span id="workout-duration">00:00:00</span>
+                    </div>
+                </div>
+
+                <div id="active-workout-exercises" class="active-workout-exercises">
+                    <!-- Active workout exercises will appear here -->
+                </div>
+
+                <div class="active-workout-actions">
+                    <button id="finish-workout-btn" class="btn btn-primary">
+                        Finish Workout
+                    </button>
+                    <button id="cancel-active-workout-btn" class="btn btn-secondary">
+                        Cancel
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notifications -->
+    <div id="toast-container" class="toast-container"></div>
+
+    <!-- Hidden file input for import -->
+    <input type="file" id="import-file-input" accept=".json" style="display: none;">
+
+    <!-- JavaScript Modules -->
+    <script src="js/utils.js?v=20260226"></script>
+    <script src="js/storage.js?v=20260226"></script>
+    <script src="js/api.js?v=20260226"></script>
+    <script src="js/body-map.js?v=20260226"></script>
+    <script src="js/exercise-library.js?v=20260226"></script>
+    <script src="js/workout-generator.js?v=20260226"></script>
+    <script src="js/workout-tracker.js?v=20260226"></script>
+    <script src="js/app.js?v=20260226"></script>
+</body>
+</html>
