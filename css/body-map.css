@@ -10,8 +10,11 @@
 }
 
 .body-map-container {
-    position: relative;
-    max-width: 600px;
+    display: flex;
+    gap: var(--spacing-2xl);
+    justify-content: center;
+    align-items: flex-start;
+    max-width: 900px;
     margin: 0 auto;
     padding: var(--spacing-xl);
     background-color: var(--bg-primary);
@@ -19,96 +22,145 @@
     box-shadow: var(--shadow-md);
 }
 
+/* Each labelled figure column */
+.body-map-view {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    flex: 0 0 auto;
+    width: 210px;
+}
+
+.body-map-view-label {
+    font-size: var(--font-size-sm);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--text-secondary);
+    margin-bottom: var(--spacing-sm);
+}
+
 .body-map {
-    display: none;
     width: 100%;
-    height: auto;
 }
 
-.body-map.active {
-    display: block;
-}
-
-.body-map svg {
+/* SVG body map */
+.body-svg {
     width: 100%;
     height: auto;
     display: block;
 }
 
-/* Image-based body map */
-.body-map-image-container {
-    position: relative;
-    width: 100%;
-    max-width: 400px;
-    margin: 0 auto;
+/* Full-body silhouette background */
+.body-silhouette {
+    fill: #f0f2f5;
+    stroke: none;
+    pointer-events: none;
 }
 
-.body-image {
-    width: 100%;
-    height: auto;
-    display: block;
-    border-radius: var(--border-radius-md);
+/* Non-clickable anatomy parts (head, neck, knees, feet, hands) */
+.body-part-outline {
+    fill: #e8ecf1;
+    stroke: #a0aab5;
+    stroke-width: 1.2;
+    stroke-linejoin: round;
+    cursor: default;
 }
 
-.body-image-back {
-    transform: scaleX(-1);
+/* Muscle detail lines (internal anatomy definition) */
+.muscle-detail {
+    fill: none;
+    stroke: rgba(0, 0, 0, 0.12);
+    stroke-width: 0.7;
+    stroke-linecap: round;
+    pointer-events: none;
+    user-select: none;
 }
 
-/* Muscle overlays for better click targeting */
-.muscle-overlay {
-    position: absolute;
-    cursor: pointer;
-    transition: all 0.3s ease;
-    border: 2px solid transparent;
-    border-radius: 8px;
-    background-color: transparent;
-    z-index: 10;
+/* Muscle region labels */
+.muscle-label {
+    font-size: 8px;
+    fill: #1e293b;
+    font-family: system-ui, -apple-system, sans-serif;
+    font-weight: 700;
+    pointer-events: none;
+    user-select: none;
 }
 
-.muscle-overlay:hover {
-    background-color: rgba(59, 130, 246, 0.3);
-    border-color: var(--primary-color);
-}
-
-.muscle-overlay.selected {
-    background-color: rgba(59, 130, 246, 0.5);
-    border-color: var(--primary-color);
-    animation: pulse 1s ease-in-out infinite;
-}
-
-/* Muscle regions */
+/* Clickable muscle regions */
 .muscle-region {
     cursor: pointer;
-    transition: all 0.2s ease;
+    transition: fill 0.2s ease, stroke-width 0.2s ease, opacity 0.2s ease;
     fill: #e2e8f0;
-    stroke: #94a3b8;
-    stroke-width: 1;
+    stroke: #7c8a98;
+    stroke-width: 0.8;
+    stroke-linejoin: round;
+    stroke-linecap: round;
 }
 
 .muscle-region:hover {
-    fill: rgba(59, 130, 246, 0.3);
     stroke: var(--primary-color);
     stroke-width: 2;
+    filter: brightness(0.9);
 }
 
 .muscle-region.selected {
-    fill: rgba(59, 130, 246, 0.5);
     stroke: var(--primary-color);
-    stroke-width: 2;
-}
-
-.muscle-region.active {
-    animation: pulse 1s ease-in-out;
+    stroke-width: 2.5;
+    animation: pulse 1.5s ease-in-out infinite;
 }
 
 @keyframes pulse {
-    0%, 100% {
-        fill: rgba(59, 130, 246, 0.5);
-    }
-    50% {
-        fill: rgba(59, 130, 246, 0.8);
-    }
+    0%, 100% { opacity: 0.85; }
+    50%       { opacity: 1;    }
 }
+
+/* Per-muscle default fill colours */
+.muscle-region[data-muscle="chest"]       { fill: #fecaca; }
+.muscle-region[data-muscle="back"]        { fill: #bfdbfe; }
+.muscle-region[data-muscle="shoulders"]   { fill: #fde68a; }
+.muscle-region[data-muscle="biceps"]      { fill: #d9f99d; }
+.muscle-region[data-muscle="triceps"]     { fill: #bbf7d0; }
+.muscle-region[data-muscle="forearms"]    { fill: #ddd6fe; }
+.muscle-region[data-muscle="abs"]         { fill: #fed7aa; }
+.muscle-region[data-muscle="quads"]       { fill: #fecdd3; }
+.muscle-region[data-muscle="hamstrings"]  { fill: #c7d2fe; }
+.muscle-region[data-muscle="glutes"]      { fill: #fce7f3; }
+.muscle-region[data-muscle="calves"]      { fill: #e9d5ff; }
+
+/* Per-muscle hover / selected colours */
+.muscle-region[data-muscle="chest"]:hover,
+.muscle-region[data-muscle="chest"].selected      { fill: #f87171; }
+
+.muscle-region[data-muscle="back"]:hover,
+.muscle-region[data-muscle="back"].selected       { fill: #60a5fa; }
+
+.muscle-region[data-muscle="shoulders"]:hover,
+.muscle-region[data-muscle="shoulders"].selected  { fill: #fbbf24; }
+
+.muscle-region[data-muscle="biceps"]:hover,
+.muscle-region[data-muscle="biceps"].selected     { fill: #a3e635; }
+
+.muscle-region[data-muscle="triceps"]:hover,
+.muscle-region[data-muscle="triceps"].selected    { fill: #86efac; }
+
+.muscle-region[data-muscle="forearms"]:hover,
+.muscle-region[data-muscle="forearms"].selected   { fill: #a78bfa; }
+
+.muscle-region[data-muscle="abs"]:hover,
+.muscle-region[data-muscle="abs"].selected        { fill: #fb923c; }
+
+.muscle-region[data-muscle="quads"]:hover,
+.muscle-region[data-muscle="quads"].selected      { fill: #fb7185; }
+
+.muscle-region[data-muscle="hamstrings"]:hover,
+.muscle-region[data-muscle="hamstrings"].selected { fill: #818cf8; }
+
+.muscle-region[data-muscle="glutes"]:hover,
+.muscle-region[data-muscle="glutes"].selected     { fill: #f472b6; }
+
+.muscle-region[data-muscle="calves"]:hover,
+.muscle-region[data-muscle="calves"].selected     { fill: #c084fc; }
 
 /* Selected Exercises Section */
 .selected-exercises {
@@ -120,115 +172,33 @@
     margin-bottom: var(--spacing-lg);
 }
 
-/* Muscle region colors by group */
-.muscle-region[data-muscle="chest"] {
-    fill: #fecaca;
-}
-
-.muscle-region[data-muscle="back"] {
-    fill: #bfdbfe;
-}
-
-.muscle-region[data-muscle="shoulders"] {
-    fill: #fde68a;
-}
-
-.muscle-region[data-muscle="biceps"] {
-    fill: #d9f99d;
-}
-
-.muscle-region[data-muscle="triceps"] {
-    fill: #bbf7d0;
-}
-
-.muscle-region[data-muscle="forearms"] {
-    fill: #ddd6fe;
-}
-
-.muscle-region[data-muscle="abs"] {
-    fill: #fed7aa;
-}
-
-.muscle-region[data-muscle="quads"] {
-    fill: #fecdd3;
-}
-
-.muscle-region[data-muscle="hamstrings"] {
-    fill: #c7d2fe;
-}
-
-.muscle-region[data-muscle="glutes"] {
-    fill: #fce7f3;
-}
-
-.muscle-region[data-muscle="calves"] {
-    fill: #e9d5ff;
-}
-
-/* Hover effects maintain the color tint */
-.muscle-region[data-muscle="chest"]:hover,
-.muscle-region[data-muscle="chest"].selected {
-    fill: #f87171;
-}
-
-.muscle-region[data-muscle="back"]:hover,
-.muscle-region[data-muscle="back"].selected {
-    fill: #60a5fa;
-}
-
-.muscle-region[data-muscle="shoulders"]:hover,
-.muscle-region[data-muscle="shoulders"].selected {
-    fill: #fbbf24;
-}
-
-.muscle-region[data-muscle="biceps"]:hover,
-.muscle-region[data-muscle="biceps"].selected {
-    fill: #a3e635;
-}
-
-.muscle-region[data-muscle="triceps"]:hover,
-.muscle-region[data-muscle="triceps"].selected {
-    fill: #86efac;
-}
-
-.muscle-region[data-muscle="forearms"]:hover,
-.muscle-region[data-muscle="forearms"].selected {
-    fill: #a78bfa;
-}
-
-.muscle-region[data-muscle="abs"]:hover,
-.muscle-region[data-muscle="abs"].selected {
-    fill: #fb923c;
-}
-
-.muscle-region[data-muscle="quads"]:hover,
-.muscle-region[data-muscle="quads"].selected {
-    fill: #fb7185;
-}
-
-.muscle-region[data-muscle="hamstrings"]:hover,
-.muscle-region[data-muscle="hamstrings"].selected {
-    fill: #818cf8;
-}
-
-.muscle-region[data-muscle="glutes"]:hover,
-.muscle-region[data-muscle="glutes"].selected {
-    fill: #f472b6;
-}
-
-.muscle-region[data-muscle="calves"]:hover,
-.muscle-region[data-muscle="calves"].selected {
-    fill: #c084fc;
-}
-
 /* Responsive Design */
 @media (max-width: 768px) {
     .body-map-container {
         padding: var(--spacing-lg);
-        max-width: 100%;
+        gap: var(--spacing-lg);
     }
 
     .body-map-controls {
         justify-content: center;
+    }
+
+    .body-map-view {
+        width: 150px;
+    }
+}
+
+@media (max-width: 420px) {
+    .body-map-container {
+        gap: var(--spacing-md);
+    }
+
+    .body-map-view {
+        width: 130px;
+    }
+
+    /* Labels are unreadable at this size — hide them */
+    .muscle-label {
+        display: none;
     }
 }

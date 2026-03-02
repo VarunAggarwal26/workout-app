@@ -30,5 +30,8 @@ npm-debug.log*
 # Runtime files
 *.pid
 
+# Docker
+.dockerignore
+
 # Claude Code
 .claude/

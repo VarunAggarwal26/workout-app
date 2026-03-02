@@ -175,49 +175,50 @@ const API = {
      * Using real exercise GIF URLs from ExerciseDB public CDN
      */
     getMockData() {
+        const laFitnessData = window.LA_FITNESS_EXERCISES || [];
         return [
             // Chest exercises
-            { id: '0025', name: 'barbell bench press', target: 'pectorals', equipment: 'barbell', gifUrl: 'https://v2.exercisedb.io/image/vRQhcvDdNFN3s4' },
-            { id: '0303', name: 'dumbbell fly', target: 'pectorals', equipment: 'dumbbell', gifUrl: 'https://v2.exercisedb.io/image/e3hxHLj6hK6q9v' },
-            { id: '0662', name: 'push up', target: 'pectorals', equipment: 'bodyweight', gifUrl: 'https://v2.exercisedb.io/image/kCLjxUHKWZbpf0' },
-            { id: '0160', name: 'cable crossover', target: 'pectorals', equipment: 'cable', gifUrl: 'https://v2.exercisedb.io/image/YjgxvXJFtldjSV' },
-            { id: '0314', name: 'incline dumbbell press', target: 'pectorals', equipment: 'dumbbell', gifUrl: 'https://v2.exercisedb.io/image/vKyZc1iRADN4Lh' },
+            { id: '0025', name: 'barbell bench press', target: 'pectorals', equipment: 'barbell', gifUrl: 'https://wger.de/media/exercise-images/192/Bench-press-1.png' },
+            { id: '0303', name: 'dumbbell fly', target: 'pectorals', equipment: 'dumbbell', gifUrl: 'https://wger.de/media/exercise-images/238/2fc242d3-5bdd-4f97-99bd-678adb8c96fc.png' },
+            { id: '0662', name: 'push up', target: 'pectorals', equipment: 'bodyweight', gifUrl: 'https://wger.de/media/exercise-images/1080/c4bf7ba1-6058-4d14-928f-7187885d5d57.webp' },
+            { id: '0160', name: 'cable crossover', target: 'pectorals', equipment: 'cable', gifUrl: 'https://wger.de/media/exercise-images/71/Cable-crossover-2.png' },
+            { id: '0314', name: 'incline dumbbell press', target: 'pectorals', equipment: 'dumbbell', gifUrl: 'https://wger.de/media/exercise-images/16/Incline-press-1.png' },
 
             // Back exercises
-            { id: '0651', name: 'pull up', target: 'lats', equipment: 'bodyweight', gifUrl: 'https://v2.exercisedb.io/image/aEVLsJj3oUtfL8' },
-            { id: '0049', name: 'barbell bent over row', target: 'lats', equipment: 'barbell', gifUrl: 'https://v2.exercisedb.io/image/T0ZYsz-pLgZZA4' },
-            { id: '0609', name: 'lat pulldown', target: 'lats', equipment: 'cable', gifUrl: 'https://v2.exercisedb.io/image/ypSHgpNMLhQ5dd' },
-            { id: '0032', name: 'barbell deadlift', target: 'spine', equipment: 'barbell', gifUrl: 'https://v2.exercisedb.io/image/uDRhGBo6Hu70NB' },
-            { id: '0317', name: 'dumbbell row', target: 'lats', equipment: 'dumbbell', gifUrl: 'https://v2.exercisedb.io/image/Hg87HrIgPxg4bT' },
+            { id: '0651', name: 'pull up', target: 'lats', equipment: 'bodyweight', gifUrl: 'https://wger.de/media/exercise-images/181/Chin-ups-2.png' },
+            { id: '0049', name: 'barbell bent over row', target: 'lats', equipment: 'barbell', gifUrl: 'https://wger.de/media/exercise-images/109/Barbell-rear-delt-row-1.png' },
+            { id: '0609', name: 'lat pulldown', target: 'lats', equipment: 'cable', gifUrl: 'https://wger.de/media/exercise-images/158/02e8a7c3-dc67-434e-a4bc-77fdecf84b49.webp' },
+            { id: '0032', name: 'barbell deadlift', target: 'spine', equipment: 'barbell', gifUrl: 'https://wger.de/media/exercise-images/161/Dead-lifts-2.png' },
+            { id: '0317', name: 'dumbbell row', target: 'lats', equipment: 'dumbbell', gifUrl: 'https://wger.de/media/exercise-images/1085/2f9a9f90-ea2e-4f3f-b8ca-19aea162fe2d.jpg' },
 
             // Shoulders
-            { id: '0115', name: 'overhead press', target: 'delts', equipment: 'barbell', gifUrl: 'https://v2.exercisedb.io/image/aR0xnSAIwfzx1Q' },
-            { id: '0338', name: 'lateral raise', target: 'delts', equipment: 'dumbbell', gifUrl: 'https://v2.exercisedb.io/image/bjqFNdPaR2EjFJ' },
-            { id: '0310', name: 'front raise', target: 'delts', equipment: 'dumbbell', gifUrl: 'https://v2.exercisedb.io/image/1wdNKU-mMC30cJ' },
-            { id: '0189', name: 'face pull', target: 'delts', equipment: 'cable', gifUrl: 'https://v2.exercisedb.io/image/AXYFc7zfOvKT4l' },
+            { id: '0115', name: 'overhead press', target: 'delts', equipment: 'barbell', gifUrl: 'https://wger.de/media/exercise-images/119/seated-barbell-shoulder-press-large-1.png' },
+            { id: '0338', name: 'lateral raise', target: 'delts', equipment: 'dumbbell', gifUrl: 'https://wger.de/media/exercise-images/148/lateral-dumbbell-raises-large-2.png' },
+            { id: '0310', name: 'front raise', target: 'delts', equipment: 'dumbbell', gifUrl: 'https://wger.de/media/exercise-images/1745/9c92843a-6b90-428b-a868-9af4b11bad38.jpg' },
+            { id: '0189', name: 'face pull', target: 'delts', equipment: 'cable', gifUrl: 'https://wger.de/media/exercise-images/1639/8927346e-f5ca-4795-bdf1-5ac9309401e7.webp' },
 
             // Arms
-            { id: '0023', name: 'barbell curl', target: 'biceps', equipment: 'barbell', gifUrl: 'https://v2.exercisedb.io/image/k9wXfC3NsWZRty' },
-            { id: '0311', name: 'hammer curl', target: 'biceps', equipment: 'dumbbell', gifUrl: 'https://v2.exercisedb.io/image/A33hpuJLYu7DqE' },
-            { id: '0670', name: 'tricep pushdown', target: 'triceps', equipment: 'cable', gifUrl: 'https://v2.exercisedb.io/image/YlElzfb1YP6g6z' },
-            { id: '0413', name: 'overhead tricep extension', target: 'triceps', equipment: 'dumbbell', gifUrl: 'https://v2.exercisedb.io/image/7v-pHJJM8yghcN' },
-            { id: '0033', name: 'close grip bench press', target: 'triceps', equipment: 'barbell', gifUrl: 'https://v2.exercisedb.io/image/B0HA2t8Tl2HRZM' },
+            { id: '0023', name: 'barbell curl', target: 'biceps', equipment: 'barbell', gifUrl: 'https://wger.de/media/exercise-images/74/Bicep-curls-1.png' },
+            { id: '0311', name: 'hammer curl', target: 'biceps', equipment: 'dumbbell', gifUrl: 'https://wger.de/media/exercise-images/86/Bicep-hammer-curl-1.png' },
+            { id: '0670', name: 'tricep pushdown', target: 'triceps', equipment: 'cable', gifUrl: 'https://wger.de/media/exercise-images/659/a60452f1-e2ea-43fe-baa6-c1a2208d060c.png' },
+            { id: '0413', name: 'overhead tricep extension', target: 'triceps', equipment: 'dumbbell', gifUrl: 'https://wger.de/media/exercise-images/1336/ebf88217-df26-4ef7-94cb-f0c2220c6abe.webp' },
+            { id: '0033', name: 'close grip bench press', target: 'triceps', equipment: 'barbell', gifUrl: 'https://wger.de/media/exercise-images/61/Close-grip-bench-press-1.png' },
 
             // Abs
-            { id: '0138', name: 'crunch', target: 'abs', equipment: 'bodyweight', gifUrl: 'https://v2.exercisedb.io/image/2W1cwcg8R0T6fO' },
-            { id: '0634', name: 'plank', target: 'abs', equipment: 'bodyweight', gifUrl: 'https://v2.exercisedb.io/image/l8Lh2xeYs0AEMn' },
-            { id: '0085', name: 'bicycle crunch', target: 'abs', equipment: 'bodyweight', gifUrl: 'https://v2.exercisedb.io/image/Cl5imJSKfZqGxq' },
-            { id: '1407', name: 'leg raise', target: 'abs', equipment: 'bodyweight', gifUrl: 'https://v2.exercisedb.io/image/hTANxgYvhPQl1s' },
+            { id: '0138', name: 'crunch', target: 'abs', equipment: 'bodyweight', gifUrl: 'https://wger.de/media/exercise-images/91/Crunches-1.png' },
+            { id: '0634', name: 'plank', target: 'abs', equipment: 'bodyweight', gifUrl: 'https://wger.de/media/exercise-images/458/b7bd9c28-9f1d-4647-bd17-ab6a3adf5770.png' },
+            { id: '0085', name: 'bicycle crunch', target: 'abs', equipment: 'bodyweight', gifUrl: 'https://wger.de/media/exercise-images/176/Cross-body-crunch-1.png' },
+            { id: '1407', name: 'leg raise', target: 'abs', equipment: 'bodyweight', gifUrl: 'https://wger.de/media/exercise-images/125/Leg-raises-2.png' },
 
             // Legs
-            { id: '0043', name: 'barbell squat', target: 'quads', equipment: 'barbell', gifUrl: 'https://v2.exercisedb.io/image/YCFwaDHYpRqZk2' },
-            { id: '0607', name: 'leg press', target: 'quads', equipment: 'machine', gifUrl: 'https://v2.exercisedb.io/image/73fQlx5mNEKNHB' },
-            { id: '0615', name: 'leg extension', target: 'quads', equipment: 'machine', gifUrl: 'https://v2.exercisedb.io/image/AXsYPPuHaA17fN' },
-            { id: '0611', name: 'leg curl', target: 'hamstrings', equipment: 'machine', gifUrl: 'https://v2.exercisedb.io/image/0-w9OKg6HYt5q7' },
-            { id: '0360', name: 'romanian deadlift', target: 'hamstrings', equipment: 'barbell', gifUrl: 'https://v2.exercisedb.io/image/fW6o3WIxwEPIX6' },
-            { id: '0331', name: 'lunge', target: 'glutes', equipment: 'dumbbell', gifUrl: 'https://v2.exercisedb.io/image/bBDaUGSl5JJ8Z2' },
-            { id: '1394', name: 'standing calf raise', target: 'calves', equipment: 'machine', gifUrl: 'https://v2.exercisedb.io/image/f59qDpxV4OALjE' }
-        ];
+            { id: '0043', name: 'barbell squat', target: 'quads', equipment: 'barbell', gifUrl: 'https://wger.de/media/exercise-images/191/Front-squat-1-857x1024.png' },
+            { id: '0607', name: 'leg press', target: 'quads', equipment: 'machine', gifUrl: 'https://wger.de/media/exercise-images/371/d2136f96-3a43-4d4c-9944-1919c4ca1ce1.webp' },
+            { id: '0615', name: 'leg extension', target: 'quads', equipment: 'machine', gifUrl: 'https://wger.de/media/exercise-images/851/4d621b17-f6cb-4107-97c0-9f44e9a2dbc6.webp' },
+            { id: '0611', name: 'leg curl', target: 'hamstrings', equipment: 'machine', gifUrl: 'https://wger.de/media/exercise-images/154/lying-leg-curl-machine-large-1.png' },
+            { id: '0360', name: 'romanian deadlift', target: 'hamstrings', equipment: 'barbell', gifUrl: 'https://wger.de/media/exercise-images/1652/0306c8c0-70cc-45d4-92de-6fa72ceaa834.webp' },
+            { id: '0331', name: 'lunge', target: 'glutes', equipment: 'dumbbell', gifUrl: 'https://wger.de/media/exercise-images/113/Walking-lunges-1.png' },
+            { id: '1394', name: 'standing calf raise', target: 'calves', equipment: 'machine', gifUrl: 'https://wger.de/media/exercise-images/1243/53d4fabe-c994-4907-873f-8d82813a9832.png' }
+        ].concat(laFitnessData);
     }
 };
 

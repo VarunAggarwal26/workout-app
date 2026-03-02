@@ -5,7 +5,7 @@
 const Storage = {
     // Storage keys
     KEYS: {
-        EXERCISE_CACHE: 'exercise_cache',
+        EXERCISE_CACHE: 'exercise_cache_v3',
         WORKOUTS: 'workouts',
         WORKOUT_HISTORY: 'workout_history',
         USER_PREFERENCES: 'user_preferences'

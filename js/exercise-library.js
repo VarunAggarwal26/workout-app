@@ -8,7 +8,8 @@ const ExerciseLibrary = {
     currentFilters: {
         search: '',
         muscle: '',
-        equipment: ''
+        equipment: '',
+        source: ''
     },
 
     /**
@@ -38,6 +39,11 @@ const ExerciseLibrary = {
 
         document.getElementById('filter-equipment').addEventListener('change', (e) => {
             this.currentFilters.equipment = e.target.value;
+            this.applyFilters();
+        });
+
+        document.getElementById('filter-source').addEventListener('change', (e) => {
+            this.currentFilters.source = e.target.value;
             this.applyFilters();
         });
 
@@ -105,6 +111,13 @@ const ExerciseLibrary = {
             );
         }
 
+        // Apply source filter
+        if (this.currentFilters.source) {
+            filtered = filtered.filter(ex =>
+                (ex.source || '') === this.currentFilters.source
+            );
+        }
+
         this.filteredExercises = filtered;
         this.renderExercises(filtered, 'library-exercise-grid');
     },
@@ -138,6 +151,10 @@ const ExerciseLibrary = {
      * Create exercise card HTML
      */
     createExerciseCard(exercise) {
+        const sourceBadge = exercise.source === 'la-fitness'
+            ? '<span class="badge badge-la-fitness">LA Fitness</span>'
+            : '';
+
         return `
             <div class="card exercise-card" data-exercise-id="${exercise.id}">
                 <img
@@ -145,12 +162,13 @@ const ExerciseLibrary = {
                     alt="${exercise.name}"
                     class="exercise-card-image"
                     loading="lazy"
-                    onerror="this.style.display='none'; this.nextElementSibling?.classList?.add('no-image');"
+                    onerror="this.src=''; this.style.background='linear-gradient(135deg, #e2e8f0 0%, #cbd5e1 100%)'; this.onerror=null;"
                 >
                 <h3 class="exercise-card-title">${Utils.capitalize(exercise.name)}</h3>
                 <div class="exercise-card-meta">
                     <span class="badge">${Utils.capitalize(exercise.target)}</span>
                     <span class="badge">${Utils.capitalize(exercise.equipment)}</span>
+                    ${sourceBadge}
                 </div>
             </div>
         `;
@@ -167,8 +185,45 @@ const ExerciseLibrary = {
         document.getElementById('modal-exercise-gif').src = exercise.gifUrl;
         document.getElementById('modal-exercise-gif').alt = exercise.name;
 
-        // Instructions (mock for now - ExerciseDB doesn't provide instructions)
-        const instructions = this.generateInstructions(exercise);
+        // Source badge
+        const sourceEl = document.getElementById('modal-exercise-source');
+        if (exercise.source === 'la-fitness') {
+            sourceEl.textContent = 'LA Fitness';
+            sourceEl.classList.remove('hidden');
+        } else {
+            sourceEl.classList.add('hidden');
+        }
+
+        // Secondary muscles
+        const secondaryEl = document.getElementById('modal-secondary-muscles');
+        if (exercise.secondaryMuscles && exercise.secondaryMuscles.length > 0) {
+            secondaryEl.innerHTML = '<strong>Also works:</strong> ' +
+                exercise.secondaryMuscles.map(m => `<span class="badge">${Utils.capitalize(m)}</span>`).join(' ');
+            secondaryEl.classList.remove('hidden');
+        } else {
+            secondaryEl.innerHTML = '';
+            secondaryEl.classList.add('hidden');
+        }
+
+        // Video link
+        const videoEl = document.getElementById('modal-exercise-video');
+        if (exercise.videoUrl) {
+            videoEl.innerHTML = `
+                <h4>Learn More</h4>
+                <a href="${exercise.videoUrl}" target="_blank" rel="noopener" class="btn btn-secondary btn-sm">
+                    View Instructions &amp; Video
+                </a>
+            `;
+            videoEl.classList.remove('hidden');
+        } else {
+            videoEl.innerHTML = '';
+            videoEl.classList.add('hidden');
+        }
+
+        // Instructions: use exercise-specific if available, else generic fallback
+        const instructions = (exercise.instructions && exercise.instructions.length > 0)
+            ? exercise.instructions
+            : this.generateInstructions(exercise);
         const instructionsList = document.getElementById('modal-exercise-instructions');
         instructionsList.innerHTML = instructions.map(step => `<li>${step}</li>`).join('');
 

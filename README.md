@@ -13,9 +13,30 @@ A web-based workout application with an interactive body map, exercise library, 
 
 ## Quick Start
 
-### 1. Open Locally
+### 1. Run with Docker (Recommended)
 
-Simply open `index.html` in your web browser. That's it! No installation or build process required.
+**Prerequisites:** Docker and Docker Compose installed.
+
+```bash
+# Start the app (builds image on first run)
+docker compose up --build
+
+# Start without rebuilding (uses volume mount for live file changes)
+docker compose up
+
+# Stop the app
+docker compose down
+```
+
+The app will be available at `http://localhost:8000`.
+
+> **Note:** If Docker requires `sudo` on your system, prefix the commands with `sudo` (e.g. `sudo docker compose up`).
+> To remove the need for `sudo`, add your user to the docker group:
+> `sudo usermod -aG docker $USER` then log out and back in.
+
+### 2. Open Locally (No Docker)
+
+Simply open `index.html` in your web browser directly. No installation or build process required.
 
 **Recommended Browsers:**
 - Chrome 90+
@@ -23,7 +44,7 @@ Simply open `index.html` in your web browser. That's it! No installation or buil
 - Safari 14+
 - Edge 90+
 
-### 2. Configure API (Optional)
+### 3. Configure API (Optional)
 
 The app works out of the box with mock data. For access to the full 11,000+ exercise database:
 
@@ -112,6 +133,7 @@ Always export your data regularly:
 - **Frontend:** Vanilla JavaScript, HTML5, CSS3
 - **API:** [ExerciseDB](https://exercisedb.p.rapidapi.com/) via RapidAPI
 - **Storage:** Browser LocalStorage
+- **Local server:** Docker + nginx:alpine
 - **Hosting:** Netlify (recommended)
 
 ## Project Structure
@@ -119,6 +141,9 @@ Always export your data regularly:
 ```
 Workout App/
 ├── index.html              # Main app entry point
+├── Dockerfile              # nginx:alpine image for serving static files
+├── docker-compose.yml      # Compose config — maps host:8000 -> container:80
+├── .dockerignore           # Files excluded from the Docker build context
 ├── css/
 │   ├── styles.css          # Global styles & layout
 │   ├── components.css      # Reusable UI components
@@ -132,9 +157,6 @@ Workout App/
 │   ├── workout-tracker.js  # Save/track workouts
 │   ├── storage.js          # LocalStorage wrapper
 │   └── utils.js            # Helper functions
-├── assets/
-│   ├── images/             # App images
-│   └── icons/              # UI icons
 └── README.md               # This file
 ```
 

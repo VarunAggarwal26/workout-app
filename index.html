@@ -10,9 +10,9 @@
     <title>Workout App - UPDATED v2.0</title>
 
     <!-- Stylesheets -->
-    <link rel="stylesheet" href="css/styles.css?v=20260226">
-    <link rel="stylesheet" href="css/components.css?v=20260226">
-    <link rel="stylesheet" href="css/body-map.css?v=20260226">
+    <link rel="stylesheet" href="css/styles.css?v=20260303">
+    <link rel="stylesheet" href="css/components.css?v=20260303">
+    <link rel="stylesheet" href="css/body-map.css?v=20260303">
 </head>
 <body>
     <!-- Header & Navigation -->
@@ -39,20 +39,23 @@
                 </div>
 
                 <div class="body-map-controls">
-                    <button id="toggle-view" class="btn btn-secondary">
-                        Switch to Back View
-                    </button>
                     <button id="clear-selection" class="btn btn-secondary">
                         Clear Selection
                     </button>
                 </div>
 
                 <div class="body-map-container">
-                    <div id="body-map-front" class="body-map active">
-                        <!-- SVG will be loaded here -->
+                    <div class="body-map-view">
+                        <div class="body-map-view-label">Front</div>
+                        <div id="body-map-front" class="body-map">
+                            <!-- SVG will be loaded here -->
+                        </div>
                     </div>
-                    <div id="body-map-back" class="body-map">
-                        <!-- SVG will be loaded here -->
+                    <div class="body-map-view">
+                        <div class="body-map-view-label">Back</div>
+                        <div id="body-map-back" class="body-map">
+                            <!-- SVG will be loaded here -->
+                        </div>
                     </div>
                 </div>
 
@@ -106,6 +109,12 @@
                             <option value="bodyweight">Body Weight</option>
                             <option value="kettlebell">Kettlebell</option>
                             <option value="resistance band">Resistance Band</option>
+                            <option value="cardio">Cardio</option>
+                        </select>
+
+                        <select id="filter-source" class="filter-select">
+                            <option value="">All Sources</option>
+                            <option value="la-fitness">LA Fitness</option>
                         </select>
                     </div>
                 </div>
@@ -177,7 +186,10 @@
                         <div class="exercise-meta">
                             <span class="badge" id="modal-exercise-muscle"></span>
                             <span class="badge" id="modal-exercise-equipment"></span>
+                            <span class="badge badge-la-fitness hidden" id="modal-exercise-source"></span>
                         </div>
+                        <div id="modal-secondary-muscles" class="exercise-secondary-muscles hidden"></div>
+                        <div id="modal-exercise-video" class="exercise-video hidden"></div>
                         <div class="exercise-instructions">
                             <h4>Instructions</h4>
                             <ol id="modal-exercise-instructions"></ol>
@@ -280,13 +292,14 @@
     <input type="file" id="import-file-input" accept=".json" style="display: none;">
 
     <!-- JavaScript Modules -->
-    <script src="js/utils.js?v=20260226"></script>
-    <script src="js/storage.js?v=20260226"></script>
-    <script src="js/api.js?v=20260226"></script>
-    <script src="js/body-map.js?v=20260226"></script>
-    <script src="js/exercise-library.js?v=20260226"></script>
-    <script src="js/workout-generator.js?v=20260226"></script>
-    <script src="js/workout-tracker.js?v=20260226"></script>
-    <script src="js/app.js?v=20260226"></script>
+    <script src="js/utils.js?v=20260303"></script>
+    <script src="js/storage.js?v=20260303"></script>
+    <script src="js/la-fitness-exercises.js?v=20260303"></script>
+    <script src="js/api.js?v=20260303"></script>
+    <script src="js/body-map.js?v=20260303"></script>
+    <script src="js/exercise-library.js?v=20260303"></script>
+    <script src="js/workout-generator.js?v=20260303"></script>
+    <script src="js/workout-tracker.js?v=20260303"></script>
+    <script src="js/app.js?v=20260303"></script>
 </body>
 </html>

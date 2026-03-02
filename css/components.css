@@ -84,6 +84,12 @@
     color: var(--success-color);
 }
 
+.badge-la-fitness {
+    background-color: rgba(220, 38, 38, 0.1);
+    color: #dc2626;
+    font-weight: 600;
+}
+
 /* ============================================
    Forms
    ============================================ */
@@ -217,6 +223,28 @@
     display: flex;
     gap: var(--spacing-sm);
     margin-bottom: var(--spacing-lg);
+}
+
+.exercise-secondary-muscles {
+    display: flex;
+    gap: var(--spacing-sm);
+    align-items: center;
+    flex-wrap: wrap;
+    margin-bottom: var(--spacing-md);
+}
+
+.exercise-secondary-muscles strong {
+    color: var(--text-secondary);
+    font-size: var(--font-size-sm);
+}
+
+.exercise-video {
+    margin-bottom: var(--spacing-lg);
+}
+
+.exercise-video h4 {
+    margin-bottom: var(--spacing-sm);
+    font-size: var(--font-size-lg);
 }
 
 .exercise-instructions h4 {
